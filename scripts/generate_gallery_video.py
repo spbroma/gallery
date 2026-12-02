@@ -14,6 +14,7 @@ from typing import Any, Iterator
 from PIL import Image, ImageOps
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 
 
 def replacement_slots(count: int, slots: int, rng: random.Random) -> Iterator[int]:
@@ -34,69 +35,128 @@ def is_portrait(photo: dict[str, Any]) -> bool:
 
 
 def build_timeline(photos: list[dict[str, Any]], rng: random.Random) -> list[dict[str, Any]]:
-    """Create H+H+H or V+H states while introducing one new photo per state."""
+    """Create H+H+H or V+H states without ever reintroducing a removed photo."""
     ordered = list(photos)
     rng.shuffle(ordered)
     landscapes = [photo for photo in ordered if not is_portrait(photo)]
+    portraits = [photo for photo in ordered if is_portrait(photo)]
+    if not landscapes or (len(landscapes) < 3 and not portraits):
+        raise ValueError("The folder needs either three horizontal photos or a vertical and a horizontal photo")
+
     if len(landscapes) < 3:
-        raise ValueError("At least three horizontal photos are required")
-
-    current_landscapes = landscapes[:3]
-    initial_ids = {id(photo) for photo in current_landscapes}
-    pending = [photo for photo in ordered if id(photo) not in initial_ids]
-    seen_landscapes = list(current_landscapes)
-    states: list[dict[str, Any]] = [{"layout": "landscape", "photos": list(current_landscapes)}]
-    layout = "landscape"
-    current_portrait: dict[str, Any] | None = None
-    current_horizontal = current_landscapes[0]
-    portrait_first = True
-    horizontal_until_landscape = 0
-    slot_cycle: list[int] = []
-
-    for photo in pending:
-        if is_portrait(photo):
-            current_portrait = photo
-            if layout == "landscape":
-                current_horizontal = rng.choice(current_landscapes)
-                portrait_first = bool(rng.randrange(2))
-            layout = "mixed"
-            horizontal_until_landscape = rng.randint(1, 3)
-        elif layout == "mixed" and current_portrait is not None:
-            current_horizontal = photo
-            seen_landscapes.append(photo)
-            horizontal_until_landscape -= 1
-            if horizontal_until_landscape <= 0:
-                previous = [item for item in seen_landscapes[:-1] if item is not photo]
-                companions = rng.sample(previous, 2)
-                current_landscapes = [photo, *companions]
-                rng.shuffle(current_landscapes)
-                layout = "landscape"
-                slot_cycle = []
-        else:
-            seen_landscapes.append(photo)
-            if not slot_cycle:
-                slot_cycle = list(range(3))
-                rng.shuffle(slot_cycle)
-            current_landscapes[slot_cycle.pop()] = photo
-
-        if layout == "mixed" and current_portrait is not None:
+        current_portrait = portraits.pop(0)
+        current_horizontal = landscapes.pop(0)
+        portrait_first = bool(rng.randrange(2))
+        states: list[dict[str, Any]] = [{
+            "layout": "mixed", "photos": [current_portrait, current_horizontal],
+            "portraitFirst": portrait_first,
+        }]
+        pending = [photo for photo in ordered if photo is not current_portrait and photo is not current_horizontal]
+        for photo in pending:
+            if is_portrait(photo):
+                current_portrait = photo
+            else:
+                current_horizontal = photo
             states.append({
                 "layout": "mixed", "photos": [current_portrait, current_horizontal],
                 "portraitFirst": portrait_first,
             })
-        else:
-            states.append({"layout": "landscape", "photos": list(current_landscapes)})
+        return states
+
+    current_landscapes = [landscapes.pop(0) for _ in range(3)]
+    states = [{"layout": "landscape", "photos": list(current_landscapes)}]
+    landscape_steps_before_portrait = rng.randint(2, 8)
+    slot_cycle: list[int] = []
+
+    while landscapes or portraits:
+        if portraits and (landscape_steps_before_portrait <= 0 or not landscapes):
+            current_horizontal = rng.choice(current_landscapes)
+            current_portrait = portraits.pop(0)
+            portrait_first = bool(rng.randrange(2))
+            states.append({
+                "layout": "mixed", "photos": [current_portrait, current_horizontal],
+                "portraitFirst": portrait_first,
+            })
+
+            for _ in range(min(rng.randint(0, 2), len(portraits))):
+                current_portrait = portraits.pop(0)
+                states.append({
+                    "layout": "mixed", "photos": [current_portrait, current_horizontal],
+                    "portraitFirst": portrait_first,
+                })
+
+            for _ in range(min(rng.randint(0, 2), len(landscapes))):
+                current_horizontal = landscapes.pop(0)
+                states.append({
+                    "layout": "mixed", "photos": [current_portrait, current_horizontal],
+                    "portraitFirst": portrait_first,
+                })
+
+            if len(landscapes) >= 2:
+                current_landscapes = [current_horizontal, landscapes.pop(0), landscapes.pop(0)]
+                rng.shuffle(current_landscapes)
+                states.append({"layout": "landscape", "photos": list(current_landscapes)})
+                landscape_steps_before_portrait = rng.randint(2, 8)
+                slot_cycle = []
+                continue
+
+            while portraits:
+                current_portrait = portraits.pop(0)
+                states.append({
+                    "layout": "mixed", "photos": [current_portrait, current_horizontal],
+                    "portraitFirst": portrait_first,
+                })
+            while landscapes:
+                current_horizontal = landscapes.pop(0)
+                states.append({
+                    "layout": "mixed", "photos": [current_portrait, current_horizontal],
+                    "portraitFirst": portrait_first,
+                })
+            break
+
+        photo = landscapes.pop(0)
+        if not slot_cycle:
+            slot_cycle = list(range(3))
+            rng.shuffle(slot_cycle)
+        current_landscapes[slot_cycle.pop()] = photo
+        states.append({"layout": "landscape", "photos": list(current_landscapes)})
+        landscape_steps_before_portrait -= 1
 
     return states
 
 
 def local_photo_path(photo: dict[str, Any], asset_root: Path) -> Path:
+    if photo.get("sourcePath"):
+        return Path(photo["sourcePath"])
     source = str(photo.get("src", ""))
     if source.startswith(("http://", "https://")):
         raise ValueError(f"Remote photo URL is not supported: {source}")
     path = (asset_root / source.lstrip("/")).resolve()
     path.relative_to(asset_root.resolve())
     return path
+
+
+def photos_from_folder(source: Path, recursive: bool = False) -> list[dict[str, Any]]:
+    iterator = source.rglob("*") if recursive else source.iterdir()
+    paths = sorted(
+        (path for path in iterator if path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS),
+        key=lambda path: path.name.casefold(),
+    )
+    photos: list[dict[str, Any]] = []
+    for path in paths:
+        try:
+            with Image.open(path) as opened:
+                width, height = ImageOps.exif_transpose(opened).size
+        except (OSError, ValueError):
+            print(f"Skipped unreadable image: {path}")
+            continue
+        photos.append({
+            "id": path.stem,
+            "sourcePath": str(path.resolve()),
+            "thumbWidth": width,
+            "thumbHeight": height,
+        })
+    return photos
 
 
 def fitted_photo(path: Path, width: int, height: int) -> Image.Image:
@@ -165,10 +225,15 @@ def render_video(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a vertical, randomly changing photo mosaic")
-    parser.add_argument("--manifest", default="public/data/gallery.json")
+    source_group = parser.add_mutually_exclusive_group()
+    source_group.add_argument("--source", help="Folder containing source images")
+    source_group.add_argument("--manifest", help="Gallery manifest; defaults to the project gallery")
     parser.add_argument("--asset-root", default="public")
-    parser.add_argument("--output", default="outputs/gallery-mosaic.mp4")
-    parser.add_argument("--changes-per-second", type=float, default=5)
+    parser.add_argument("--recursive", action="store_true", help="Include images in child folders with --source")
+    parser.add_argument("--output", help="Output MP4; relative paths are resolved from the current folder")
+    speed = parser.add_mutually_exclusive_group()
+    speed.add_argument("--changes-per-second", type=float)
+    speed.add_argument("--step-seconds", type=float, help="Seconds between photo changes, for example 0.3")
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--width", type=int, default=1080)
     parser.add_argument("--height", type=int, default=1920)
@@ -177,23 +242,39 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    manifest_path = (PROJECT_ROOT / args.manifest).resolve()
     asset_root = (PROJECT_ROOT / args.asset_root).resolve()
-    output = (PROJECT_ROOT / args.output).resolve()
-    photos = json.loads(manifest_path.read_text(encoding="utf-8")).get("photos", [])
+    if args.source:
+        source_value = Path(args.source).expanduser()
+        source = source_value.resolve() if source_value.is_absolute() else (Path.cwd() / source_value).resolve()
+        if not source.is_dir():
+            parser.error(f"source folder does not exist: {source}")
+        photos = photos_from_folder(source, args.recursive)
+    else:
+        manifest_value = Path(args.manifest).expanduser() if args.manifest else PROJECT_ROOT / "public" / "data" / "gallery.json"
+        manifest_path = manifest_value.resolve() if manifest_value.is_absolute() else (Path.cwd() / manifest_value).resolve()
+        photos = json.loads(manifest_path.read_text(encoding="utf-8")).get("photos", [])
     seed = args.seed if args.seed is not None else secrets.randbits(63)
+    if args.changes_per_second is not None and args.changes_per_second <= 0:
+        parser.error("--changes-per-second must be positive")
+    if args.step_seconds is not None and args.step_seconds <= 0:
+        parser.error("--step-seconds must be positive")
+    changes_per_second = args.changes_per_second if args.changes_per_second is not None else (1 / args.step_seconds if args.step_seconds else 5)
+    step_milliseconds = round(1000 / changes_per_second)
+    default_output_folder = source if args.source else PROJECT_ROOT / "outputs"
+    output_value = Path(args.output).expanduser() if args.output else default_output_folder / f"gallery-mosaic-{step_milliseconds}ms-seed-{seed}.mp4"
+    output = output_value.resolve() if output_value.is_absolute() else (Path.cwd() / output_value).resolve()
     if args.limit:
         photos = random.Random(seed).sample(photos, min(args.limit, len(photos)))
     frames = len(build_timeline(photos, random.Random(seed)))
-    duration = frames / args.changes_per_second if frames else 0
+    duration = frames / changes_per_second if frames else 0
     portraits = sum(is_portrait(photo) for photo in photos)
-    print(f"Photos: {len(photos)} ({portraits} vertical) | changes: {args.changes_per_second:g}/s | duration: {duration:.1f}s | seed: {seed}")
+    print(f"Photos: {len(photos)} ({portraits} vertical) | step: {1 / changes_per_second:.3g}s | duration: {duration:.1f}s | seed: {seed} | output: {output}")
     if args.dry_run:
         return
 
     rendered_frames, rendered_duration = render_video(
         photos, asset_root, output, width=args.width, height=args.height,
-        changes_per_second=args.changes_per_second, fps=args.fps, seed=seed,
+        changes_per_second=changes_per_second, fps=args.fps, seed=seed,
     )
     print(f"Rendered {rendered_frames} mosaic states ({rendered_duration:.1f}s) → {output}")
 

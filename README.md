@@ -117,8 +117,20 @@ npm run gallery:analyze
 ```bash
 npm run gallery:video
 npm run gallery:video -- --seed 42 --changes-per-second 5
+npm run gallery:video -- --step-seconds 0.3
 npm run gallery:video -- --limit 20 --output outputs/preview.mp4
 npm run gallery:video -- --dry-run
 ```
 
-Результат сохраняется в `outputs/gallery-mosaic.mp4`; `outputs/` не попадает в Git. Значение `seed` печатается перед началом и позволяет в точности повторить удачный монтаж.
+Результат сохраняется в файл с указанием шага и seed, например `outputs/gallery-mosaic-300ms-seed-42.mp4`; поэтому варианты монтажа и версии с разной скоростью не перезаписывают друг друга. `outputs/` не попадает в Git. Значение `seed` печатается перед началом и позволяет в точности повторить удачный монтаж.
+
+Глобальная команда `gallery_video` доступна из любой папки и использует Python-окружение проекта автоматически. Текущая папка считается источником фотографий, а готовое видео сохраняется туда же:
+
+```bash
+cd "/папка/с/фотографиями"
+gallery_video --step-seconds 0.3
+gallery_video --seed 42 --output ./my-gallery.mp4
+gallery_video --dry-run
+```
+
+По умолчанию читаются изображения непосредственно из текущей папки; `--recursive` добавляет дочерние папки. Без `--output` результат записывается рядом с ними как `gallery-mosaic-<шаг>ms-seed-<seed>.mp4`. Относительный путь, явно переданный через `--output`, также считается от текущей папки. Для явной работы с опубликованной библиотекой сайта используется `gallery_video --manifest /путь/gallery.json`.

@@ -1,0 +1,35 @@
+#!/bin/zsh
+set -e
+
+launcher="$0"
+while [[ -L "$launcher" ]]; do
+  target="$(readlink "$launcher")"
+  if [[ "$target" = /* ]]; then
+    launcher="$target"
+  else
+    launcher="$(dirname "$launcher")/$target"
+  fi
+done
+
+script_dir="$(cd "$(dirname "$launcher")" && pwd)"
+project_root="$(cd "$script_dir/.." && pwd)"
+python="$project_root/.venv-analysis/bin/python"
+
+if [[ ! -x "$python" ]]; then
+  print -u2 "gallery_video: analysis environment not found: $python"
+  print -u2 "Create it with: uv venv '$project_root/.venv-analysis' --python 3.12"
+  exit 1
+fi
+
+has_input=false
+for argument in "$@"; do
+  case "$argument" in
+    --source|--source=*|--manifest|--manifest=*) has_input=true ;;
+  esac
+done
+
+if [[ "$has_input" = false ]]; then
+  exec "$python" "$project_root/scripts/generate_gallery_video.py" --source "$PWD" "$@"
+fi
+
+exec "$python" "$project_root/scripts/generate_gallery_video.py" "$@"
