@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:08:48.438237+00:00",
+  "generatedAt": "2026-12-27T18:22:16.556046+00:00",
   "metric": "cosine",
   "neighborCount": 10,
-  "photoCount": 280,
-  "embeddingCount": 280,
+  "photoCount": 283,
+  "embeddingCount": 283,
   "missingEmbeddingCount": 0,
   "neighbors": {
     "2026-04-26/dsc00083": [
@@ -125,7 +125,7 @@
       "2026-07-23/dsc09824",
       "2026-04-27-nordfriedhof-munchner-freiheit/dsc00424",
       "2026-05-03-westpark/dsc02359",
-      "2026-12-01-barcelona/dsc04319"
+      "2026-12-26-yerevan-pt-2/dsc07914"
     ],
     "2026-04-27-nordfriedhof-munchner-freiheit/dsc00424": [
       "2026-12-01-barcelona/dsc04319",
@@ -288,12 +288,12 @@
       "2026-04-28-muncher-rewe/dsc00765",
       "2026-04-26/dsc00350",
       "2026-07-05-tollwood-rain-street-guitar/dsc07943",
+      "2026-12-26-yerevan-pt-2/dsc07800",
       "2026-12-01-barcelona/dsc04319",
       "2026-09-27-belgrad/dsc01935",
       "2026-06-28-pride-augsburg/dsc06695",
       "2026-05-03-westpark/dsc02470",
-      "2026-12-01-barcelona/dsc04415",
-      "2026-04-26/dsc00338"
+      "2026-12-01-barcelona/dsc04415"
     ],
     "2026-05-01-seebensee/dsc01511-1": [
       "2026-05-01-seebensee/dsc01712",
@@ -408,12 +408,12 @@
       "2026-08-19-bonn/dsc02662",
       "2026-06-28-munich-misc/dsc06799",
       "2026-05-24-eisbach/1780575051155",
+      "2026-12-26-yerevan-pt-2/dsc07914",
       "2026-05-24-eisbach/1780574838730",
       "2026-05-01-seebensee/dsc01533",
       "2026-09-15-berlin-blizzard/dsc08700",
       "2026-04-26/dsc00144",
-      "2026-05-09-23-seanation/1780567574528",
-      "2026-05-24-eisbach/1780575189152"
+      "2026-05-09-23-seanation/1780567574528"
     ],
     "2026-05-01-seebensee/dsc01693": [
       "2026-05-01-seebensee/dsc01712",
@@ -865,11 +865,11 @@
       "2026-06-26-munich-heat/dsc05690",
       "2026-09-20-octoberfest-pt-1/dsc09526",
       "2026-06-13/dsc04838",
+      "2026-12-26-yerevan-pt-2/dsc07717",
       "2026-06-13/dsc04992",
       "2026-07-05-tollwood-rain-street-guitar/dsc07898",
       "2026-06-27-munich-heat/dsc05847",
-      "2026-08-11/dsc01108",
-      "2026-04-27-nordfriedhof-munchner-freiheit/dsc00682"
+      "2026-08-11/dsc01108"
     ],
     "2026-06-13/dsc04838": [
       "2026-09-20-octoberfest-pt-1/dsc09526",
@@ -1054,14 +1054,14 @@
     "2026-06-26-munich-heat/dsc05690": [
       "2026-08-20-milan/dsc03018",
       "2026-04-27-nordfriedhof-munchner-freiheit/dsc00424",
+      "2026-12-26-yerevan-pt-2/dsc07717",
       "2026-07-05-tollwood-rain-street-guitar/dsc07898",
       "2026-06-18-munich-reflections/dsc05628",
       "2026-09-20-octoberfest-pt-1/dsc00978",
       "2026-04-27-nordfriedhof-munchner-freiheit/dsc00447",
       "2026-09-15-berlin-blizzard/dsc08993",
       "2026-05-09-23-seanation/1780435200188",
-      "2026-09-27-belgrad/dsc02196",
-      "2026-06-18-munich-reflections/dsc05671"
+      "2026-09-27-belgrad/dsc02196"
     ],
     "2026-06-26-munich-heat/dsc05719": [
       "2026-04-28-muncher-rewe/dsc00724",
@@ -1480,8 +1480,8 @@
       "2026-04-27-nordfriedhof-munchner-freiheit/dsc00424",
       "2026-06-28-pride-augsburg/dsc06691",
       "2026-04-27-nordfriedhof-munchner-freiheit/dsc00540",
-      "2026-06-18-munich-reflections/dsc05578",
-      "2026-07-23/dsc09318"
+      "2026-12-26-yerevan-pt-2/dsc07717",
+      "2026-06-18-munich-reflections/dsc05578"
     ],
     "2026-07-05-tollwood-rain-street-guitar/dsc07356": [
       "2026-09-20-octoberfest-pt-1/dsc01223",
@@ -1504,8 +1504,8 @@
       "2026-06-18-munich-reflections/dsc05671",
       "2026-06-27-munich-heat/dsc05847",
       "2026-04-26/dsc00144",
-      "2026-08-11/dsc01108",
-      "2026-08-20-milan/dsc03078"
+      "2026-12-26-yerevan-pt-2/dsc07717",
+      "2026-08-11/dsc01108"
     ],
     "2026-07-05-tollwood-rain-street-guitar/dsc07503": [
       "2026-07-05-tollwood-rain-street-guitar/dsc07898",
@@ -1634,10 +1634,10 @@
       "2026-04-28-muncher-rewe/dsc00724",
       "2026-09-15-berlin-blizzard/dsc08700",
       "2026-06-18-munich-reflections/dsc05628",
+      "2026-12-26-yerevan-pt-2/dsc07914",
       "2026-09-27-belgrad/dsc01766",
       "2026-07-12-dusseldorf/dsc08055",
-      "2026-08-19-bonn/dsc02662",
-      "2026-12-01-barcelona/dsc04319"
+      "2026-08-19-bonn/dsc02662"
     ],
     "2026-07-12-dusseldorf/dsc08460": [
       "2026-06-18-munich-reflections/dsc05414",
@@ -2561,7 +2561,7 @@
       "2026-09-15-berlin-blizzard/dsc08993",
       "2026-09-27-belgrad/dsc02196",
       "2026-07-23/dsc09318",
-      "2026-06-13/dsc04838"
+      "2026-12-26-yerevan-pt-2/dsc07717"
     ],
     "2026-09-20-octoberfest-pt-1/dsc01103": [
       "2026-09-20-octoberfest-pt-1/dsc01223",
@@ -2944,8 +2944,8 @@
       "2026-09-15-berlin-blizzard/dsc08700",
       "2026-08-20-milan/dsc03018",
       "2026-09-27-belgrad/dsc02196",
-      "2026-04-27-nordfriedhof-munchner-freiheit/dsc00682",
-      "2026-08-19-bonn/dsc02662"
+      "2026-12-26-yerevan-pt-2/dsc07717",
+      "2026-04-27-nordfriedhof-munchner-freiheit/dsc00682"
     ],
     "2026-11-02-afr/dsc03398": [
       "2026-11-02-afr/dsc03330",
@@ -2957,7 +2957,7 @@
       "2026-08-20-milan/dsc03018",
       "2026-08-11/dsc01108",
       "2026-11-02-afr/dsc03789",
-      "2026-08-02/dsc00600"
+      "2026-12-26-yerevan-pt-2/dsc07717"
     ],
     "2026-11-02-afr/dsc03491": [
       "2026-04-28-muncher-rewe/dsc00765",
@@ -3365,7 +3365,43 @@
       "2026-11-02-afr/dsc03704",
       "2026-08-30-regensburg/dsc07837",
       "2026-08-21-florence/dsc05467",
-      "2026-09-27-belgrad/dsc01935"
+      "2026-12-26-yerevan-pt-2/dsc07800"
+    ],
+    "2026-12-26-yerevan-pt-2/dsc07717": [
+      "2026-06-26-munich-heat/dsc05690",
+      "2026-04-26/dsc00144",
+      "2026-04-27-nordfriedhof-munchner-freiheit/dsc00424",
+      "2026-04-27-nordfriedhof-munchner-freiheit/dsc00447",
+      "2026-04-28-muncher-rewe/dsc00724",
+      "2026-04-27-nordfriedhof-munchner-freiheit/dsc00682",
+      "2026-07-05-tollwood-rain-street-guitar/dsc07898",
+      "2026-08-20-milan/dsc03078",
+      "2026-09-20-octoberfest-pt-1/dsc00978",
+      "2026-08-19-bonn/dsc02662"
+    ],
+    "2026-12-26-yerevan-pt-2/dsc07800": [
+      "2026-12-01-barcelona/dsc04319",
+      "2026-08-02/dsc00677",
+      "2026-04-27-nordfriedhof-munchner-freiheit/dsc00424",
+      "2026-06-28-pride-augsburg/dsc06691",
+      "2026-07-05-tollwood-rain-street-guitar/dsc07694",
+      "2026-04-28-muncher-rewe/dsc00788-1",
+      "2026-08-19-bonn/dsc02272",
+      "2026-04-27-nordfriedhof-munchner-freiheit/dsc00540",
+      "2026-09-15-berlin-blizzard/dsc08700",
+      "2026-05-04-schleissheimer-str/dsc02519"
+    ],
+    "2026-12-26-yerevan-pt-2/dsc07914": [
+      "2026-07-12-dusseldorf/dsc08441",
+      "2026-05-24-eisbach/1780574838730",
+      "2026-04-26/dsc00144",
+      "2026-12-01-barcelona/dsc04191",
+      "2026-05-01-seebensee/dsc01661",
+      "2026-05-03-westpark/dsc02453",
+      "2026-09-27-belgrad/dsc01430",
+      "2026-05-09-23-seanation/1780567414715",
+      "2026-07-23/dsc09888",
+      "2026-05-04-schleissheimer-str/dsc02473"
     ]
   }
 }
