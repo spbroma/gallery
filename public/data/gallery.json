@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T18:25:39.467714+00:00",
+  "generatedAt": "2026-12-27T18:29:51.307191+00:00",
   "source": "local",
   "albums": [
     {
@@ -456,12 +456,12 @@
       "featured": false
     },
     {
-      "id": "dsc07717",
+      "id": "dsc07717-1",
       "albumId": "2026-12-26-yerevan-pt-2",
       "linkId": "20261222-084055",
       "capturedAt": "2026-12-22T08:40:55",
-      "src": "/gallery/2026-12-26-yerevan-pt-2/web/dsc07717.webp",
-      "thumb": "/gallery/2026-12-26-yerevan-pt-2/thumbs/dsc07717.webp",
+      "src": "/gallery/2026-12-26-yerevan-pt-2/web/dsc07717-1.webp",
+      "thumb": "/gallery/2026-12-26-yerevan-pt-2/thumbs/dsc07717-1.webp",
       "thumbWidth": 900,
       "thumbHeight": 600,
       "title": "Yerevan pt 2",
@@ -473,11 +473,12 @@
       "subjects": [],
       "tags": [
         "people",
-        "car",
-        "architecture",
+        "group",
+        "interior",
+        "silhouette",
         "diagonal",
         "negative-space",
-        "wide",
+        "medium",
         "small-group",
         "dark",
         "balanced-color",
